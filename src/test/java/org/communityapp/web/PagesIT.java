@@ -156,13 +156,14 @@ class PagesIT {
     }
 
     @Test
-    void contentPages_showDraftLabelsAndMetadata() throws Exception {
+    void contentPages_showApprovedCopyAndMetadata() throws Exception {
         HttpResponse<String> home = get("/");
         HttpResponse<String> about = get("/about");
         HttpResponse<String> initiatives = get("/initiatives");
 
         assertEquals(200, home.statusCode());
-        assertTrue(home.body().contains("working draft"));
+        assertFalse(home.body().contains("working draft"));
+        assertFalse(home.body().contains("awaiting approval"));
         assertTrue(home.body().contains("property=\"og:title\""));
         assertTrue(home.body().contains("id=\"home-partners-title\""));
         assertTrue(home.body().contains("/initiatives#partners"));
@@ -170,8 +171,9 @@ class PagesIT {
                 || home.body().contains("Partner profiles have not been confirmed")
                 || home.body().contains("aria-label=\"Confirmed community partners\""));
         assertEquals(200, about.statusCode());
-        assertTrue(about.body().contains("awaiting confirmation"));
+        assertFalse(about.body().contains("awaiting confirmation"));
         assertEquals(200, initiatives.statusCode());
+        assertFalse(initiatives.body().contains("pending review by the SaveOurWorld team"));
         assertTrue(initiatives.body().contains("id=\"partners-title\""));
         assertTrue(initiatives.body().contains("id=\"partners\""));
         assertTrue(initiatives.body().contains("temporarily unavailable")

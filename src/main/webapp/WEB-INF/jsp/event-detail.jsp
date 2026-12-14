@@ -9,34 +9,42 @@
       <p><a href="${pageContext.request.contextPath}/get-involved#calendar">&larr; All upcoming cleanups</a></p>
       <h1><c:out value="${event.title}" /></h1>
       <c:if test="${not empty event.summary}"><p class="c-lede"><c:out value="${event.summary}" /></p></c:if>
-      <div class="c-prose-grid"><div><h2>When and where</h2>
-      <p><strong>Starts:</strong> <c:out value="${event.start}" /></p>
-      <c:if test="${not empty event.end}"><p><strong>Ends:</strong> <c:out value="${event.end}" /></p></c:if>
-      <c:choose>
-        <c:when test="${not empty event.location}"><p><strong>Meeting point:</strong> <c:out value="${event.location}" /></p></c:when>
-        <c:otherwise><p>Meeting point has not been published yet. Check for updates before traveling.</p></c:otherwise>
-      </c:choose>
-      <c:if test="${not empty event.mapUrl}"><p><a href="<c:out value='${event.mapUrl}' />" rel="noopener noreferrer" target="_blank">View meeting point on map (opens a new tab)</a></p></c:if>
-      <h2>About this cleanup</h2>
-      <c:choose>
-        <c:when test="${not empty event.description}"><p class="c-event-description"><c:out value="${event.description}" /></p></c:when>
-        <c:otherwise><p>Additional instructions, including what to bring, have not been published yet.</p></c:otherwise>
-      </c:choose>
-      </div><aside><h2>Availability</h2>
-      <p><c:out value="${event.seats}" />.</p>
-      <c:if test="${event.waitlist != '0'}"><p><c:out value="${event.waitlist}" /> people currently on the waitlist.</p></c:if>
-      <c:choose>
-        <c:when test="${registrationStatus == 'registered'}"><p role="status">Your cleanup spot is reserved. Confirmation email is queued.</p></c:when>
-        <c:when test="${registrationStatus == 'waitlisted'}"><p role="status">You have joined the waitlist. This is not a reserved spot; confirmation email is queued.</p></c:when>
-        <c:when test="${registrationStatus == 'duplicate'}"><p role="status">This email already has a signup for this cleanup. Contact us if you need help.</p></c:when>
-      </c:choose>
-      </aside></div>
+      <div class="c-prose-grid" data-reveal>
+        <div>
+          <h2>When and where</h2>
+          <p><strong>Starts:</strong> <c:out value="${event.start}" /></p>
+          <c:if test="${not empty event.end}"><p><strong>Ends:</strong> <c:out value="${event.end}" /></p></c:if>
+          <c:choose>
+            <c:when test="${not empty event.location}"><p><strong>Meeting point:</strong> <c:out value="${event.location}" /></p></c:when>
+            <c:otherwise><p>Meeting point has not been published yet. Check for updates before traveling.</p></c:otherwise>
+          </c:choose>
+          <c:if test="${not empty event.mapUrl}"><p><a href="<c:out value='${event.mapUrl}' />" rel="noopener noreferrer" target="_blank">View meeting point on map (opens a new tab)</a></p></c:if>
+          <h2>About this cleanup</h2>
+          <c:choose>
+            <c:when test="${not empty event.description}"><p class="c-event-description"><c:out value="${event.description}" /></p></c:when>
+            <c:otherwise><p>Additional instructions, including what to bring, have not been published yet.</p></c:otherwise>
+          </c:choose>
+        </div>
+        <aside>
+          <h2>Availability</h2>
+          <p><c:out value="${event.seats}" />.</p>
+          <c:if test="${event.waitlist != '0'}"><p><c:out value="${event.waitlist}" /> people currently on the waitlist.</p></c:if>
+          <c:choose>
+            <c:when test="${registrationStatus == 'registered'}"><p role="status">Your cleanup spot is reserved. Confirmation email is queued.</p></c:when>
+            <c:when test="${registrationStatus == 'waitlisted'}"><p role="status">You have joined the waitlist. This is not a reserved spot; confirmation email is queued.</p></c:when>
+            <c:when test="${registrationStatus == 'duplicate'}"><p role="status">This email already has a signup for this cleanup. Contact us if you need help.</p></c:when>
+          </c:choose>
+        </aside>
+      </div>
     </div>
   </section>
+
   <section class="c-page-section c-section--sand" aria-labelledby="signup-title">
     <div class="c-container">
-      <h2 id="signup-title">Sign up for this cleanup</h2>
-      <p>When all spaces are reserved, new signups join the waitlist. We will not treat a waitlist spot as a reservation.</p>
+      <div class="c-section-head" data-reveal>
+        <h2 id="signup-title">Sign up for this cleanup</h2>
+        <p>When all spaces are reserved, new signups join the waitlist. We will not treat a waitlist spot as a reservation.</p>
+      </div>
       <form class="c-form" method="post" action="${pageContext.request.contextPath}/events/${eventSlug}">
         <input type="hidden" name="csrf" value="<c:out value='${registrationToken}' />">
         <div hidden aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>

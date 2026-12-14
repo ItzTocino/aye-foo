@@ -1,0 +1,1013 @@
+/* ==========================================================================
+   Reference screens: photo-led heroes built from CSS light and terrain.
+   ========================================================================== */
+
+.c-screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* A scene is a stack of light, water, land and grain. No bitmap is used. */
+.c-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #07090a;
+  transform: translate3d(0, calc(var(--scroll, 0) * 26px), 0) scale(1.03);
+  transition: transform 900ms var(--ease-out);
+}
+
+.c-scene > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.c-scene__grain {
+  background-image: url("../img/grain.svg");
+  background-size: 180px 180px;
+  opacity: 0.3;
+  mix-blend-mode: soft-light;
+}
+
+/* ---- Home: a beach at last light ---------------------------------------- */
+
+.c-screen--home {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+}
+
+.c-screen--home .c-actions {
+  justify-content: center;
+}
+
+.c-scene--beach {
+  background:
+    radial-gradient(46% 24% at 55% 55.4%, rgba(255, 186, 124, 0.34), transparent 72%),
+    linear-gradient(
+      180deg,
+      #050607 0%,
+      #050607 44.5%,
+      #070a0b 46.5%,
+      #0f1516 49%,
+      #262d2c 52%,
+      #4e4c40 54%,
+      #8d7659 55.4%,
+      #615c49 56.4%,
+      #303b37 58%,
+      #1b2826 64%,
+      #101b1a 74%,
+      #091010 84%,
+      #070a0a 100%
+    );
+}
+
+.c-scene--beach .c-scene__light {
+  background:
+    radial-gradient(34% 10% at 55% 55.4%, rgba(255, 205, 152, 0.55), transparent 72%),
+    radial-gradient(9% 22% at 55% 62%, rgba(255, 198, 140, 0.16), transparent 72%),
+    linear-gradient(180deg, transparent 55.4%, rgba(255, 196, 140, 0.16) 55.8%, transparent 64%);
+  mix-blend-mode: screen;
+  filter: blur(3px);
+}
+
+.c-scene--beach .c-scene__water {
+  top: 55.8%;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 12px,
+      rgba(255, 255, 255, 0.018) 13px 14px,
+      transparent 15px 27px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 31px,
+      rgba(255, 255, 255, 0.01) 32px 33px,
+      transparent 34px 63px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(128, 120, 96, 0.35) 0%,
+      rgba(52, 64, 60, 0.8) 16%,
+      rgba(26, 38, 37, 0.92) 44%,
+      rgba(13, 21, 20, 0.96) 72%,
+      #080d0d 100%
+    );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 92%, transparent 100%);
+  filter: blur(0.6px);
+}
+
+.c-scene--beach .c-scene__land::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  top: 51.8%;
+  width: 100%;
+  height: 5.8%;
+  background: linear-gradient(180deg, #0b110e 0%, #0a0f0c 55%, rgba(10, 15, 12, 0.15) 100%);
+  clip-path: polygon(
+    0 64%, 5% 58%, 10% 66%, 15% 46%, 20% 62%, 26% 52%, 32% 68%, 38% 50%,
+    44% 64%, 50% 56%, 57% 70%, 64% 60%, 72% 74%, 80% 64%, 88% 76%, 95% 68%,
+    100% 74%, 100% 100%, 0 100%
+  );
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 44%, transparent 62%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 44%, transparent 62%);
+  filter: blur(3px);
+  opacity: 0.92;
+}
+
+.c-scene--beach .c-scene__land::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  bottom: -6%;
+  width: 48%;
+  height: 34%;
+  background:
+    radial-gradient(70% 60% at 24% 84%, rgba(255, 214, 165, 0.08), transparent 70%),
+    linear-gradient(150deg, #2a241a 0%, #1a1610 40%, #0c0b09 78%, #070706 100%);
+  clip-path: polygon(0 26%, 32% 34%, 54% 48%, 70% 64%, 80% 82%, 86% 100%, 0 100%);
+  filter: blur(10px);
+  opacity: 0.94;
+}
+
+.c-screen--home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(64% 44% at 50% 30%, rgba(5, 6, 7, 0.6), transparent 74%);
+  pointer-events: none;
+}
+
+.c-screen--home .c-screen__inner {
+  width: 100%;
+  padding-block: clamp(2.5rem, 18vh, 11rem) clamp(6rem, 16vh, 11rem);
+}
+
+.c-screen__title {
+  max-width: 24ch;
+  margin: 0 auto;
+  font-size: clamp(2.95rem, 6.4vw, 6.9rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.c-screen__sub {
+  max-width: 30ch;
+  margin: clamp(0.95rem, 1.7vw, 1.4rem) auto 0;
+  color: #b9bbbd;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.c-screen--home .c-button {
+  margin-top: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.c-screen__fine {
+  max-width: 52ch;
+  margin: clamp(2rem, 5vh, 3.2rem) auto 0;
+  color: rgba(245, 245, 247, 0.45);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+}
+
+.c-screen--home .c-screen__fine {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 0;
+  width: min(88%, 52ch);
+  margin: 0 auto;
+}
+
+/* ---- Events and impact: copy beside a photographic field ---------------- */
+
+.c-screen--split {
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + clamp(3rem, 8vh, 6rem)) clamp(3rem, 9vh, 7rem);
+}
+
+.c-screen--split .c-scene {
+  left: 34%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+}
+
+.c-screen--split::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    92deg,
+    rgba(4, 5, 6, 0.92) 0%,
+    rgba(4, 5, 6, 0.66) 34%,
+    rgba(4, 5, 6, 0.15) 62%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+.c-screen__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  width: 100%;
+}
+
+.c-screen__copy {
+  max-width: 36rem;
+}
+
+.c-screen__copy h1,
+.c-screen__copy .c-screen__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.95rem, 5.6vw, 5.9rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+
+.c-screen--impact .c-screen__copy h1 {
+  font-size: clamp(2.9rem, 5vw, 5.1rem);
+}
+
+.c-screen__copy .c-screen__sub {
+  max-width: 34ch;
+  margin: clamp(1.1rem, 2vw, 1.5rem) 0 0;
+}
+
+.c-screen__copy .c-actions {
+  margin-top: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.c-screen__note {
+  max-width: 40ch;
+  margin-top: var(--space-5);
+  color: rgba(245, 245, 247, 0.65);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.c-scene--marsh {
+  background:
+    radial-gradient(42% 16% at 66% 55%, rgba(255, 204, 148, 0.42), transparent 72%),
+    linear-gradient(
+      180deg,
+      #07090a 0%,
+      #090d0e 28%,
+      #151c1c 42%,
+      #2e342d 50%,
+      #55503f 53.5%,
+      #8b7858 55.2%,
+      #56503c 56.6%,
+      #333c2c 60%,
+      #1d2719 72%,
+      #0d130d 86%,
+      #080b08 100%
+    );
+}
+
+.c-scene--marsh .c-scene__water {
+  top: 56.4%;
+  background:
+    radial-gradient(18% 30% at 64% 0%, rgba(255, 205, 155, 0.22), transparent 72%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 9px,
+      rgba(255, 255, 255, 0.026) 10px 11px,
+      transparent 12px 23px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(90, 92, 72, 0.5) 0%,
+      rgba(36, 50, 38, 0.72) 25%,
+      rgba(16, 26, 18, 0.9) 60%,
+      #090e0a 100%
+    );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.c-scene--marsh .c-scene__land {
+  background:
+    repeating-linear-gradient(
+        87deg,
+        transparent 0 10px,
+        rgba(66, 80, 44, 0.5) 11px 12px,
+        transparent 13px 25px
+      )
+      left bottom / 42% 54% no-repeat,
+    repeating-linear-gradient(
+        93deg,
+        transparent 0 14px,
+        rgba(96, 100, 58, 0.32) 15px 16px,
+        transparent 17px 33px
+      )
+      left bottom / 42% 54% no-repeat,
+    repeating-linear-gradient(
+        91deg,
+        transparent 0 11px,
+        rgba(58, 72, 40, 0.55) 12px 13px,
+        transparent 14px 27px
+      )
+      right bottom / 38% 46% no-repeat,
+    repeating-linear-gradient(
+        84deg,
+        transparent 0 16px,
+        rgba(88, 94, 54, 0.3) 17px 18px,
+        transparent 19px 36px
+      )
+      right bottom / 38% 46% no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 40%, #000 68%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 40%, #000 68%, #000 100%);
+  filter: blur(0.7px);
+}
+
+.c-scene--marsh .c-scene__land::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  width: 88%;
+  height: 7%;
+  background: linear-gradient(180deg, #0d120d 0%, #0b100b 58%, rgba(11, 16, 11, 0.12) 100%);
+  clip-path: polygon(
+    0 70%, 4% 62%, 8% 70%, 12% 54%, 17% 66%, 22% 58%, 27% 72%, 33% 60%,
+    38% 70%, 44% 56%, 50% 68%, 56% 60%, 62% 72%, 68% 62%, 74% 74%, 80% 64%,
+    86% 76%, 92% 66%, 97% 76%, 100% 70%, 100% 100%, 0 100%
+  );
+  filter: blur(2.5px);
+  opacity: 0.9;
+}
+
+.c-scene--marsh .c-scene__land::after {
+  content: "";
+  position: absolute;
+  right: -6%;
+  bottom: -10%;
+  width: 52%;
+  height: 30%;
+  background:
+    radial-gradient(70% 60% at 30% 20%, rgba(120, 130, 80, 0.1), transparent 70%),
+    linear-gradient(160deg, #131a12 0%, #0b100b 55%, #070a07 100%);
+  clip-path: polygon(
+    0 42%, 10% 34%, 22% 40%, 34% 28%, 46% 34%, 58% 22%,
+    70% 30%, 82% 18%, 94% 26%, 100% 20%, 100% 100%, 0 100%
+  );
+  filter: blur(7px);
+  opacity: 0.92;
+}
+
+.c-scene--marsh .c-scene__light {
+  background:
+    radial-gradient(26% 12% at 66% 55%, rgba(255, 208, 156, 0.5), transparent 72%),
+    linear-gradient(180deg, transparent 55%, rgba(255, 200, 144, 0.12) 55.6%, transparent 63%);
+  mix-blend-mode: screen;
+  filter: blur(3px);
+}
+
+/* ---- Impact: underwater reef card --------------------------------------- */
+
+.c-screen--impact {
+  display: flex;
+  align-items: stretch;
+  padding-block: calc(var(--header-h) + clamp(2rem, 5vh, 4rem)) clamp(2rem, 4vh, 3rem);
+}
+
+.c-screen--impact .c-screen__grid {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+}
+
+.c-screen--impact .c-screen__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  padding-block: clamp(1rem, 4vh, 3rem);
+}
+
+.c-photo-card {
+  position: relative;
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 30rem);
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: #0d0f10;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+}
+
+.c-photo-card .c-scene {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  aspect-ratio: 0.97;
+  border-radius: 17px;
+  transform: none;
+}
+
+.c-scene--reef {
+  background:
+    radial-gradient(ellipse 70px 16px at 6% 45.8%, rgba(28, 40, 28, 0.9), transparent 72%),
+    radial-gradient(ellipse 96px 18px at 22% 46.1%, rgba(32, 46, 32, 0.85), transparent 74%),
+    radial-gradient(ellipse 64px 14px at 38% 46.3%, rgba(26, 38, 26, 0.8), transparent 72%),
+    radial-gradient(ellipse 110px 20px at 58% 46%, rgba(30, 44, 30, 0.82), transparent 74%),
+    radial-gradient(ellipse 82px 16px at 78% 46.2%, rgba(28, 40, 28, 0.86), transparent 72%),
+    radial-gradient(ellipse 70px 15px at 96% 46.4%, rgba(26, 38, 26, 0.8), transparent 72%),
+    radial-gradient(52% 9% at 50% 46.7%, rgba(255, 198, 148, 0.22), transparent 74%),
+    radial-gradient(46% 10% at 52% 47%, rgba(235, 230, 205, 0.34), transparent 72%),
+    radial-gradient(50% 18% at 30% 26%, rgba(255, 255, 255, 0.18), transparent 72%),
+    radial-gradient(60% 8% at 68% 16%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(44% 7% at 22% 30%, rgba(255, 255, 255, 0.08), transparent 70%),
+    linear-gradient(
+      180deg,
+      #6f7a78 0%,
+      #98a19b 26%,
+      #b4b7ab 42%,
+      #c2bda9 46.5%,
+      #73928c 47.4%,
+      #3f7f79 51%,
+      #1e605b 64%,
+      #0e3d39 82%,
+      #082a27 100%
+    );
+}
+
+.c-scene--reef .c-scene__light {
+  background:
+    radial-gradient(50% 26% at 50% 8%, rgba(255, 255, 255, 0.26), transparent 70%),
+    repeating-linear-gradient(
+      103deg,
+      transparent 0 34px,
+      rgba(220, 255, 245, 0.05) 36px 42px,
+      transparent 44px 82px
+    );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  filter: blur(2px);
+}
+
+.c-scene--reef .c-scene__land {
+  top: 51%;
+  background:
+    radial-gradient(78% 62% at 50% 104%, rgba(4, 22, 20, 0.6), transparent 72%),
+    radial-gradient(ellipse 48px 30px at 12% 86%, #9b8c68 0 52%, #5c523c 53% 66%, rgba(58, 52, 38, 0.35) 67% 74%, transparent 75%),
+    radial-gradient(ellipse 38px 24px at 32% 94%, #b0a17a 0 50%, #6c6047 51% 64%, transparent 65%),
+    radial-gradient(ellipse 54px 32px at 52% 84%, #939a8f 0 52%, #555c50 53% 66%, transparent 67%),
+    radial-gradient(ellipse 40px 26px at 70% 96%, #a2a597 0 50%, #5e6358 51% 64%, transparent 65%),
+    radial-gradient(ellipse 46px 28px at 88% 82%, #918462 0 52%, #534a36 53% 66%, transparent 67%),
+    radial-gradient(ellipse 18px 12px at 10% 70%, #837658 0 48%, #48402f 49% 62%, transparent 63%),
+    radial-gradient(ellipse 15px 10px at 36% 74%, #8f8260 0 48%, #4e4634 49% 62%, transparent 63%),
+    radial-gradient(ellipse 20px 13px at 60% 80%, #7c7054 0 48%, #443d2c 49% 62%, transparent 63%),
+    radial-gradient(ellipse 12px 8px at 30% 62%, #958863 0 48%, #524a36 49% 62%, transparent 63%),
+    radial-gradient(ellipse 30px 20px at 20% 58%, #7f7456 0 50%, #46402e 51% 64%, transparent 65%),
+    radial-gradient(ellipse 34px 22px at 44% 64%, #968964 0 50%, #544b37 51% 64%, transparent 65%),
+    radial-gradient(ellipse 28px 18px at 62% 56%, #8a7d5b 0 50%, #4b4432 51% 64%, transparent 65%),
+    radial-gradient(ellipse 32px 20px at 82% 62%, #a2936c 0 50%, #5d533d 51% 64%, transparent 65%),
+    radial-gradient(ellipse 20px 12px at 4% 92%, #a2946f 0 50%, #5e543f 51% 64%, transparent 65%),
+    radial-gradient(ellipse 14px 9px at 16% 84%, #8d8060 0 48%, #4f4734 49% 62%, transparent 63%),
+    radial-gradient(ellipse 18px 11px at 26% 90%, #b0a17a 0 50%, #675b42 51% 64%, transparent 65%),
+    radial-gradient(ellipse 12px 8px at 38% 86%, #918462 0 48%, #4e4634 49% 62%, transparent 63%),
+    radial-gradient(ellipse 16px 10px at 48% 94%, #a99a73 0 50%, #62583f 51% 64%, transparent 65%),
+    radial-gradient(ellipse 13px 8px at 58% 88%, #8a7d5b 0 48%, #4b4432 49% 62%, transparent 63%),
+    radial-gradient(ellipse 19px 12px at 68% 92%, #b3a47c 0 50%, #6a5e45 51% 64%, transparent 65%),
+    radial-gradient(ellipse 12px 8px at 78% 86%, #978a66 0 48%, #524a36 49% 62%, transparent 63%),
+    radial-gradient(ellipse 17px 11px at 88% 94%, #a2936c 0 50%, #5d533d 51% 64%, transparent 65%),
+    radial-gradient(ellipse 11px 7px at 96% 88%, #8f8260 0 48%, #4e4634 49% 62%, transparent 63%),
+    linear-gradient(180deg, rgba(9, 34, 31, 0.2) 0%, rgba(6, 26, 24, 0.5) 100%);
+  filter: blur(1.2px);
+}
+
+.c-scene--reef .c-scene__land::before,
+.c-scene--reef .c-scene__land::after {
+  content: "";
+  position: absolute;
+  bottom: 105.5%;
+  height: 12%;
+  background:
+    linear-gradient(180deg, transparent 0 86%, rgba(16, 28, 16, 0.85) 87% 100%),
+    repeating-linear-gradient(
+      85deg,
+      transparent 0 2px,
+      rgba(32, 46, 28, 0.9) 2px 3px,
+      transparent 3px 8px
+    ),
+    repeating-linear-gradient(
+      95deg,
+      transparent 0 4px,
+      rgba(58, 72, 42, 0.55) 4px 5px,
+      transparent 5px 12px
+    );
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+  filter: blur(0.4px);
+}
+
+.c-scene--reef .c-scene__land::before {
+  left: -2%;
+  width: 52%;
+}
+
+.c-scene--reef .c-scene__land::after {
+  right: -2%;
+  width: 38%;
+  height: 10%;
+  bottom: 105%;
+}
+
+.c-scene--reef .c-scene__water {
+  top: 48%;
+  height: 1px;
+  background: rgba(235, 245, 237, 0.62);
+  box-shadow: 0 0 18px rgba(235, 245, 237, 0.38), 0 2px 0 rgba(10, 30, 28, 0.5);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  filter: blur(0.4px);
+}
+
+.c-scene__heron {
+  position: absolute;
+  bottom: 49%;
+  left: 33%;
+  height: 15.5%;
+  width: auto;
+  aspect-ratio: 2 / 3;
+  color: rgba(13, 21, 15, 0.92);
+  filter: blur(0.3px) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.c-scene__heron .c-heron-fill {
+  fill: currentColor;
+}
+
+.c-scene__heron .c-heron-neck,
+.c-scene__heron .c-heron-legs {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.c-scene__heron .c-heron-neck {
+  stroke-width: 4;
+}
+
+.c-scene__heron .c-heron-legs {
+  stroke-width: 1.6;
+}
+
+/* ---- Statistics ---------------------------------------------------------- */
+
+.c-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 36rem;
+  margin: clamp(2rem, 5vh, 3.4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-stat {
+  position: relative;
+  overflow: hidden;
+  min-height: 82px;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #0b0d0e;
+}
+
+.c-stat__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  background: #121616;
+}
+
+.c-stat__bg--oyster {
+  background:
+    radial-gradient(ellipse 14px 10px at 14px 16px, #8f8263 0 58%, #5b5340 59% 70%, transparent 71%),
+    radial-gradient(ellipse 11px 8px at 34px 8px, #a29576 0 55%, #665c46 56% 68%, transparent 69%);
+  background-size: 46px 38px;
+  opacity: 0.32;
+}
+
+.c-stat__bg--marsh {
+  background:
+    linear-gradient(180deg, rgba(120, 130, 118, 0.5) 0%, rgba(44, 58, 46, 0.7) 48%, rgba(10, 14, 12, 0.9) 100%),
+    radial-gradient(70% 40% at 60% 44%, rgba(255, 205, 155, 0.4), transparent 70%);
+}
+
+.c-stat__bg--water {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 8px, rgba(255, 255, 255, 0.06) 9px 10px, transparent 11px 19px),
+    linear-gradient(180deg, #556462 0%, #233331 55%, #0b1212 100%);
+}
+
+.c-stat strong,
+.c-stat span {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.c-stat strong {
+  margin-bottom: 2px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.c-stat span {
+  color: rgba(245, 245, 247, 0.78);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+.c-stat em {
+  display: block;
+  margin-top: 4px;
+  color: rgba(245, 245, 247, 0.65);
+  font-size: 0.625rem;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+/* ---- Donate: full-bleed river with a glass support card ------------------ */
+
+.c-screen--donate {
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + clamp(2.5rem, 7vh, 5rem)) clamp(5rem, 16vh, 10rem);
+}
+
+.c-scene--river {
+  background:
+    radial-gradient(38% 12% at 52% 56%, rgba(255, 218, 175, 0.55), transparent 72%),
+    linear-gradient(
+      180deg,
+      #060809 0%,
+      #090d0f 26%,
+      #1a2223 41%,
+      #4b4f48 50%,
+      #8f8267 55%,
+      #c3b391 56.6%,
+      #7a7c6b 58.2%,
+      #3e4c46 65%,
+      #1b2521 78%,
+      #0a0e0c 100%
+    );
+}
+
+.c-scene--river .c-scene__light {
+  background:
+    radial-gradient(30% 10% at 55% 56.4%, rgba(255, 214, 168, 0.5), transparent 72%),
+    linear-gradient(180deg, transparent 56%, rgba(255, 208, 158, 0.14) 56.6%, transparent 63%);
+  mix-blend-mode: screen;
+  filter: blur(3px);
+}
+
+.c-scene--river .c-scene__water {
+  top: 56.4%;
+  background:
+    radial-gradient(8% 30% at 55% 0%, rgba(255, 220, 175, 0.18), transparent 72%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 9px,
+      rgba(255, 255, 255, 0.013) 10px 11px,
+      transparent 12px 22px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 24px,
+      rgba(255, 255, 255, 0.009) 25px 26px,
+      transparent 27px 49px
+    ),
+    linear-gradient(180deg, rgba(60, 66, 54, 0.2) 0%, rgba(22, 32, 26, 0.5) 40%, #0a0e0c 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+  filter: blur(0.7px);
+}
+
+.c-scene--river .c-scene__land {
+  background:
+    radial-gradient(ellipse 90px 8px at 12% 57%, rgba(26, 34, 22, 0.85), transparent 70%),
+    radial-gradient(ellipse 70px 7px at 20% 56.7%, rgba(26, 34, 22, 0.7), transparent 70%),
+    radial-gradient(ellipse 120px 9px at 30% 57.4%, rgba(22, 30, 19, 0.6), transparent 72%),
+    radial-gradient(ellipse 100px 8px at 74% 57.1%, rgba(22, 30, 19, 0.55), transparent 72%),
+    radial-gradient(ellipse 80px 6px at 84% 56.7%, rgba(26, 34, 22, 0.45), transparent 72%);
+  filter: blur(4px);
+}
+
+.c-scene--river .c-scene__land::before,
+.c-scene--river .c-scene__land::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 44%;
+  height: 34%;
+  background:
+    repeating-linear-gradient(
+      88deg,
+      transparent 0 11px,
+      rgba(54, 64, 40, 0.55) 12px 13px,
+      transparent 14px 25px
+    ),
+    linear-gradient(180deg, rgba(55, 63, 40, 0.1) 0%, #20271a 40%, #0b0f0a 100%);
+  filter: blur(0.8px);
+}
+
+.c-scene--river .c-scene__land::before {
+  left: 0;
+  clip-path: polygon(0 28%, 14% 32%, 28% 42%, 38% 60%, 42% 100%, 0 100%);
+}
+
+.c-scene--river .c-scene__land::after {
+  right: 0;
+  width: 40%;
+  clip-path: polygon(100% 24%, 86% 30%, 74% 42%, 66% 60%, 63% 100%, 100% 100%);
+}
+
+.c-scene__boat {
+  position: absolute;
+  left: 54%;
+  top: 58%;
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(240, 238, 230, 0.7);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.c-scene__boat::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  bottom: 1px;
+  width: 1px;
+  height: 5px;
+  background: rgba(240, 238, 230, 0.55);
+}
+
+.c-screen--donate .c-screen__grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+}
+
+.c-screen--donate .c-screen__copy {
+  max-width: 33rem;
+}
+
+.c-screen--donate .c-screen__copy h1,
+.c-screen--donate .c-screen__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.9rem, 5.6vw, 5.8rem);
+}
+
+.c-screen--donate .c-screen__sub {
+  max-width: 38ch;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.c-screen--donate .c-actions {
+  margin-top: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.c-support {
+  justify-self: end;
+  width: min(100%, 26rem);
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(25, 27, 28, 0.6);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(26px) saturate(125%);
+  backdrop-filter: blur(26px) saturate(125%);
+}
+
+.c-support__label {
+  margin: 0 0 16px;
+  color: rgba(245, 245, 247, 0.86);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.c-support__amounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.c-support__amounts span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.c-support__amounts .is-selected {
+  border-color: rgba(94, 234, 212, 0.55);
+  background: rgba(94, 234, 212, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.12);
+}
+
+.c-support__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 10px;
+  border-radius: 9px;
+  background: var(--white);
+  color: #0a0b0c;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.c-support__note {
+  margin: 12px 0 0;
+  color: rgba(245, 245, 247, 0.65);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ---- Page-level ledger sections ----------------------------------------- */
+
+.c-screen-ledger {
+  position: relative;
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.c-screen-ledger--soft {
+  background: #0a0c0d;
+}
+
+.c-screen-ledger .c-section-head {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   Responsive screens
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .c-screen__grid,
+  .c-screen--impact .c-screen__grid,
+  .c-screen--donate .c-screen__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .c-screen--split {
+    align-items: flex-start;
+    padding-top: calc(var(--header-h) + clamp(4rem, 12vh, 7rem));
+  }
+
+  .c-screen--split .c-scene {
+    left: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .c-screen--split::before {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 5, 6, 0.9) 0%,
+      rgba(4, 5, 6, 0.62) 38%,
+      rgba(4, 5, 6, 0.16) 72%,
+      rgba(4, 5, 6, 0.5) 100%
+    );
+  }
+
+  .c-screen--split .c-screen__copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .c-screen--impact {
+    display: block;
+    padding-bottom: clamp(3rem, 8vh, 5rem);
+  }
+
+  .c-screen--impact .c-screen__copy {
+    padding-block: 0;
+  }
+
+  .c-photo-card {
+    justify-self: start;
+    width: min(100%, 32rem);
+  }
+
+  .c-screen--donate {
+    display: block;
+  }
+
+  .c-support {
+    justify-self: start;
+    margin-top: clamp(2.5rem, 7vh, 4rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .c-screen {
+    min-height: 100svh;
+  }
+
+  .c-screen__title {
+    font-size: clamp(2.85rem, 12vw, 4.4rem);
+  }
+
+  .c-screen__copy h1,
+  .c-screen__copy .c-screen__title,
+  .c-screen--donate .c-screen__copy h1,
+  .c-screen--donate .c-screen__title {
+    font-size: clamp(2.9rem, 12.4vw, 4.6rem);
+  }
+
+  .c-screen__sub {
+    font-size: 1.05rem;
+  }
+
+  .c-screen--home .c-screen__inner {
+    padding-block: 7rem 6rem;
+  }
+
+  .c-screen--home::before {
+    background: radial-gradient(80% 54% at 50% 34%, rgba(5, 6, 7, 0.62), transparent 74%);
+  }
+
+  .c-screen--donate .c-screen__copy {
+    max-width: 27rem;
+  }
+
+  .c-support {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .c-stats {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .c-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-stat {
+    min-height: 72px;
+  }
+
+  .c-support__amounts {
+    gap: 8px;
+  }
+
+  .c-support__amounts span {
+    min-height: 46px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-scene {
+    transform: none;
+    transition: none;
+  }
+}

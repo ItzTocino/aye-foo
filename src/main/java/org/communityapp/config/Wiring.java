@@ -17,6 +17,7 @@ import org.communityapp.service.EventService;
 import org.communityapp.service.DonationService;
 import org.communityapp.service.ImpactService;
 import java.time.Clock;
+import javax.sql.DataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -28,12 +29,13 @@ public final class Wiring implements ServletContextListener {
 
     private static final Logger log = LoggerFactory.getLogger(Wiring.class);
 
-    private HikariDataSource dataSource;
+    private HikariDataSource pool;
 
     @Override
     public void contextInitialized(ServletContextEvent event) {
         AppConfig config = AppConfig.load();
-        dataSource = DataSourceFactory.create(config);
+        pool = DataSourceFactory.create(config);
+        DataSource dataSource = DataSourceFactory.failFast(pool);
         ServletContext context = event.getServletContext();
         context.setAttribute(HealthService.class.getName(), new HealthService(new HealthDao(dataSource)));
         context.setAttribute(ContentService.class.getName(), new ContentService(new ContentDao(dataSource)));
@@ -47,8 +49,8 @@ public final class Wiring implements ServletContextListener {
 
     @Override
     public void contextDestroyed(ServletContextEvent event) {
-        if (dataSource != null) {
-            dataSource.close();
+        if (pool != null) {
+            pool.close();
         }
     }
 }
